@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASAP TV – Darurat Karhutla Kalimantan</title>
+  <meta name="description"
+    content="Ribuan hektare hutan terbakar setiap kemarau. Bantu relawan memadamkan titik api, melindungi warga, dan memulihkan lahan Kalimantan.">
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='asaptvlogoair.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='asaptvlogoair.png') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ASAP TV – Darurat Karhutla Kalimantan">
+  <meta property="og:description"
+    content="Padamkan api, selamatkan hutan Kalimantan. Bantu relawan memadamkan titik api dan memulihkan lahan.">
+  <meta property="og:image" content="{{ url_for('static', filename='kahutla1.png', _external=True) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ASAP TV – Darurat Karhutla Kalimantan">
+  <meta name="twitter:description"
+    content="Padamkan api, selamatkan hutan Kalimantan. Bantu relawan memadamkan titik api dan memulihkan lahan.">
+  <meta name="twitter:image" content="{{ url_for('static', filename='kahutla1.png', _external=True) }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body
+  data-icon-muted='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>'
+  data-icon-sound='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'>
+
+  <!-- ================= FLOATING GLASS NAVBAR ================= -->
+  <nav id="floatingNavbar" class="glass-navbar" aria-label="Navigasi Utama">
+    <a href="#home" class="nav-brand-link" aria-label="ASAP TV Home">
+      <img src="{{ url_for('static', filename='asaptvlogoair.png') }}" alt="ASAP TV">
+    </a>
+
+    <div class="nav-links-group">
+      <a href="#home" class="glass-nav-link active" data-nav-target="home">Home</a>
+      <a href="#pilih-paket" class="glass-nav-link" data-nav-target="pilih-paket">Paket Donasi</a>
+      <a href="#minigame" class="glass-nav-link" data-nav-target="minigame">Minigame</a>
+    </div>
+  </nav>
+
+  <audio id="bgMusicAudio" loop preload="auto">
+    <source src="{{ url_for('static', filename='close_to_u.mp3') }}" type="audio/mpeg">
+  </audio>
+
+  <!-- ================= 1. HERO SECTION TV RETRO ================= -->
+  <section id="home" class="tv-hero">
+    <img src="{{ url_for('static', filename='asaptvlogoair.png') }}" alt="ASAP TV" class="top-brand">
+
+    <div class="bg-marquee-wall" aria-hidden="true">
+      <div class="marquee-row">
+        <div class="marquee-track track-right">
+          {% for ulang in range(2) %}
+          {% for i in range(1, 6) %}
+          <div class="marquee-card">
+            <img src="{{ url_for('static', filename='kahutla' ~ i ~ '.png') }}" alt=""
+              onerror="this.style.display='none'">
+          </div>
+          {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="marquee-row">
+        <div class="marquee-track track-left">
+          {% for ulang in range(2) %}
+          {% for i in range(6, 11) %}
+          <div class="marquee-card">
+            <img src="{{ url_for('static', filename='kahutla' ~ i ~ '.png') }}" alt=""
+              onerror="this.style.display='none'">
+          </div>
+          {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tv-stage">
+      <video id="tvVideo" class="tv-video" autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='karhutla.mp4') }}" type="video/mp4">
+      </video>
+
+      <img src="{{ url_for('static', filename='tv.png') }}" alt="TV Siaran Darurat Karhutla" class="tv-frame">
+
+      <div id="tvOsd" class="tv-osd">BRIGHTNESS 60%</div>
+
+      <img id="knobBrightness" src="{{ url_for('static', filename='puteranatas.png') }}"
+        alt="Putar untuk atur kecerahan layar TV" title="Geser atas/bawah atau scroll untuk atur kecerahan layar"
+        class="tv-knob knob-top">
+
+      <img id="knobVolume" src="{{ url_for('static', filename='puteranbawah.png') }}" alt="Putar untuk atur volume TV"
+        title="Geser atas/bawah atau scroll untuk atur volume audio" class="tv-knob knob-bottom">
+    </div>
+
+    <div class="vignette-overlay"></div>
+    <div class="retro-scanlines"></div>
+
+    <div class="hero-caption">
+      <div class="live-tag">
+        <span class="live-dot"></span> SIARAN DARURAT KALIMANTAN
+      </div>
+      <h1>Padamkan api, selamatkan hutan <span>Kalimantan.</span></h1>
+      <p>
+        Ribuan hektare hutan terbakar setiap kemarau. Bantu relawan memadamkan titik api,
+        melindungi warga, dan memulihkan lahan.
+      </p>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#indikator-donasi" class="btn-primary">Bantu Sekarang</a>
+      <button type="button" id="audioToggleBtn" class="btn-audio" onclick="toggleAudio()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span>Nyalakan Suara TV</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= 2. SECTION INDIKATOR DONASI (SQLITE) ================= -->
+  <section id="indikator-donasi" class="donate-progress-section">
+    <div class="section-title-wrapper">
+      <h2>Donasi yang <span>Terkumpul..</span></h2>
+    </div>
+
+    <div class="donate-bg-photos" aria-hidden="true">
+      {% for i in range(1, 5) %}
+      <div class="bg-doc-photo doc-{{ i }}">
+        <img src="{{ url_for('static', filename='karhutlaterkumpuldonate' ~ i ~ '.png') }}"
+          data-fallback="{{ url_for('static', filename='karhutlaterkumpuldonate' ~ i ~ '.jpg') }}" alt=""
+          onerror="this.onerror=null; this.src=this.dataset.fallback;">
+      </div>
+      {% endfor %}
+    </div>
+
+    <div id="progressStage" class="progress-stage">
+      <div class="mascot-body-layer" aria-hidden="true">
+        <img src="{{ url_for('static', filename='badanmaskotairdonate.png') }}" alt=""
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg style="display:none;" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M38 10 C32 45, 22 95, 24 128 C25 142, 46 146, 56 130 L74 102 C82 90, 96 92, 102 105 L116 132 C124 146, 146 142, 148 126 C152 92, 142 45, 134 10 Z"
+            fill="#1D63FF" />
+        </svg>
+      </div>
+
+      <div class="solid-progress-card">
+        <div class="progress-header">
+          <div class="progress-collected">
+            <span class="label">Total Terkumpul</span>
+            <div id="collectedAmountText" class="amount" data-amount="{{ total }}">{{ total | rupiah }}</div>
+          </div>
+          <div class="progress-target">
+            Target <strong id="targetAmountText" data-target="{{ target }}">{{ target | rupiah }}</strong>
+          </div>
+        </div>
+
+        <div class="progress-bar-track">
+<div id="progressBarFill" class="progress-bar-fill" data-percent="{{ persen }}" style="width: 0%;"></div>        </div>
+
+        <div class="progress-footer">
+          <span id="progressPercentText" class="percent">{{ persen }}% tercapai</span>
+          <span id="donorsCountText" class="donors" data-donors="{{ jumlah }}">{{ jumlah }} donatur</span>
+        </div>
+      </div>
+
+      <div id="mascotHeadTrigger" class="mascot-head-layer" title="Arahkan kursor untuk menyapa maskot">
+        <div class="mascot-head-idle">
+          <img src="{{ url_for('static', filename='kepalatanganmaskotairdonate.png') }}" alt="Maskot Air ASAP TV"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" viewBox="0 0 210 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M104 34 C96 16, 114 4, 128 8 C118 14, 116 24, 120 34 Z" fill="#3B82FF" />
+            <circle cx="105" cy="84" r="56" fill="#1D63FF" stroke="#7CB3FF" stroke-width="2.5" />
+            <circle cx="84" cy="81" r="14" fill="#0B1938" />
+            <circle cx="79" cy="76" r="5.5" fill="#FFFFFF" />
+            <circle cx="126" cy="81" r="14" fill="#0B1938" />
+            <circle cx="121" cy="76" r="5.5" fill="#FFFFFF" />
+            <path d="M95 107 Q105 99 115 107" stroke="#002685" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="46" y="122" width="44" height="30" rx="15" fill="#1E64FF" stroke="#7CB3FF" stroke-width="2" />
+            <rect x="120" y="122" width="44" height="30" rx="15" fill="#1E64FF" stroke="#7CB3FF" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="mascot-head-talk">
+          <img src="{{ url_for('static', filename='kepalatanganmaskotairdonatengomong.png') }}"
+            alt="Maskot Air ASAP TV Berbicara"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;" viewBox="0 0 210 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M104 34 C96 16, 114 4, 128 8 C118 14, 116 24, 120 34 Z" fill="#3B82FF" />
+            <circle cx="105" cy="84" r="56" fill="#1D63FF" stroke="#7CB3FF" stroke-width="2.5" />
+            <circle cx="84" cy="80" r="14" fill="#0B1938" />
+            <circle cx="79" cy="75" r="5.5" fill="#FFFFFF" />
+            <circle cx="126" cy="80" r="14" fill="#0B1938" />
+            <circle cx="121" cy="75" r="5.5" fill="#FFFFFF" />
+            <path d="M93 102 Q105 120 117 102 Z" fill="#0B1938" stroke="#002685" stroke-width="2" />
+            <rect x="46" y="118" width="44" height="30" rx="15" fill="#1E64FF" stroke="#7CB3FF" stroke-width="2" />
+            <rect x="120" y="118" width="44" height="30" rx="15" fill="#1E64FF" stroke="#7CB3FF" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="mascot-speech-wrapper">
+        <div class="mascot-speech-bubble">
+          <span>"Ayo berdonasilah juga untuk saudara kita setanah air! :)"</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. SECTION KENAPA PEDULI KALIMANTAN? ================= -->
+  <section id="kenapa-peduli" class="why-care-section">
+    <div class="why-care-container">
+      <div class="why-care-header">
+        <h2>Kenapa peduli <span>Kalimantan?</span></h2>
+        <p>
+          Hutan Kalimantan adalah paru-paru dunia dan rumah bagi satwa langka. Ketika
+          terbakar, dampaknya terasa sampai jauh.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card-pop-wrap" style="--pop-delay: 60ms;">
+          <div class="stat-card" style="--wobble-delay: 0s;">
+            <div class="stat-number count-up-num" data-target="1000000" data-format="dot" data-suffix="+">0+</div>
+            <p class="stat-desc">hektare lahan terbakar pada tahun-tahun terparah</p>
+          </div>
+        </div>
+
+        <div class="card-pop-wrap" style="--pop-delay: 160ms;">
+          <div class="stat-card" style="--wobble-delay: 0.7s;">
+            <div class="stat-number count-up-num" data-target="500" data-format="plain" data-suffix="+">0+</div>
+            <p class="stat-desc">titik api dipantau tiap musim kemarau</p>
+          </div>
+        </div>
+
+        <div class="card-pop-wrap" style="--pop-delay: 260ms;">
+          <div class="stat-card" style="--wobble-delay: 1.4s;">
+            <div class="stat-number count-up-num" data-target="100" data-format="plain" data-suffix=" rb+">0 rb+</div>
+            <p class="stat-desc">warga terdampak kabut asap</p>
+          </div>
+        </div>
+
+        <div class="card-pop-wrap" style="--pop-delay: 360ms;">
+          <div class="stat-card" style="--wobble-delay: 2.1s;">
+            <div class="stat-number count-up-num" data-target="150" data-format="plain" data-suffix="+">0+</div>
+            <p class="stat-desc">relawan siaga di lapangan</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-grid">
+        <div class="card-pop-wrap" style="--pop-delay: 440ms;">
+          <article class="impact-card" style="--wobble-delay: 0.3s;">
+            <figure class="impact-evidence">
+              <img src="{{ url_for('static', filename='kahutla1.png') }}"
+                data-fallback="{{ url_for('static', filename='karhutlaterkumpuldonate1.png') }}"
+                alt="Lahan gambut Kalimantan terbakar melepas emisi karbon"
+                onerror="this.onerror=null; this.src=this.dataset.fallback;">
+              <figcaption class="evidence-tag">EMISI GAMBUT · KALIMANTAN</figcaption>
+            </figure>
+            <div class="impact-card-body">
+              <h3>Paru-paru dunia</h3>
+              <p>
+                Hutan dan gambut Kalimantan menyimpan karbon dalam jumlah besar.
+                Saat terbakar, karbon itu lepas ke udara.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-pop-wrap" style="--pop-delay: 540ms;">
+          <article class="impact-card" style="--wobble-delay: 1.1s;">
+            <figure class="impact-evidence">
+              <img src="{{ url_for('static', filename='kahutla2.png') }}"
+                data-fallback="{{ url_for('static', filename='karhutlaterkumpuldonate2.png') }}"
+                alt="Kawasan hutan habitat orangutan dan satwa langka terdampak api"
+                onerror="this.onerror=null; this.src=this.dataset.fallback;">
+              <figcaption class="evidence-tag">HABITAT TERANCAM · KORIDOR SATWA</figcaption>
+            </figure>
+            <div class="impact-card-body">
+              <h3>Rumah satwa langka</h3>
+              <p>
+                Orangutan, bekantan, dan ribuan spesies lain kehilangan habitatnya setiap kali api
+                menyebar.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-pop-wrap" style="--pop-delay: 640ms;">
+          <article class="impact-card" style="--wobble-delay: 1.9s;">
+            <figure class="impact-evidence">
+              <img src="{{ url_for('static', filename='kahutla3.png') }}"
+                data-fallback="{{ url_for('static', filename='karhutlaterkumpuldonate3.png') }}"
+                alt="Kabut asap pekat menyelimuti permukiman warga Kalimantan"
+                onerror="this.onerror=null; this.src=this.dataset.fallback;">
+              <figcaption class="evidence-tag">DARURAT KABUT ASAP · KUALITAS UDARA</figcaption>
+            </figure>
+            <div class="impact-card-body">
+              <h3>Kesehatan warga</h3>
+              <p>
+                Asap menyebabkan ISPA, sekolah diliburkan, dan aktivitas ekonomi terhenti
+                berhari-hari.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. SECTION PILIH PAKET BANTUAN (SLIDER SQLITE) ================= -->
+  <section id="pilih-paket" class="packages-section">
+    <div class="packages-container">
+      <div class="packages-top-bar">
+        <div class="packages-header">
+          <h2>Pilih <span>paket bantuan</span></h2>
+          <p>Klik paket, nominal otomatis terisi di form donasi.</p>
+        </div>
+      </div>
+
+      <div class="packages-slider-wrapper">
+        <button type="button" id="pkgPrevBtn" class="slider-arrow-btn slider-arrow-prev"
+          aria-label="Geser paket sebelumnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div id="packagesTrack" class="packages-track">
+          <!-- Card: Bibit Pohon -->
+          <div class="package-card theme-tosca" data-package="Bibit Pohon" data-amount="100000"
+            data-donations="{{ paket_counts['Bibit Pohon'] }}">
+            <div>
+              <div class="package-icon" aria-hidden="true">
+                <img src="{{ url_for('static', filename='paketpohon.png') }}"
+                  data-fallback="{{ url_for('static', filename='paketpohon.jpg') }}" alt="Ikon Bibit Pohon"
+                  onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">
+                <svg style="display:none;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M40 19 C56 35, 64 47, 64 56 C64 68, 53 75, 40 75 C27 75, 16 68, 16 56 C16 47, 24 35, 40 19 Z"
+                    fill="#1EC27B" />
+                </svg>
+              </div>
+              <h3 class="package-title">Bibit Pohon</h3>
+              <div class="package-price">Rp 100.000</div>
+              <ul class="package-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>10 bibit pohon lokal</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Perawatan 6 bulan</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn-select-package">Pilih Paket</button>
+          </div>
+
+          <!-- Card: Air Pemadam -->
+          <div class="package-card theme-blue" data-package="Air Pemadam" data-amount="25000"
+            data-donations="{{ paket_counts['Air Pemadam'] }}">
+            <div>
+              <div class="package-icon" aria-hidden="true">
+                <img src="{{ url_for('static', filename='paketpemadam.png') }}"
+                  data-fallback="{{ url_for('static', filename='paketpemadam.jpg') }}" alt="Ikon Air Pemadam"
+                  onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">
+                <svg style="display:none;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M40 12 C44 22, 64 38, 64 54 C64 67, 53 75, 40 75 C27 75, 16 67, 16 54 C16 38, 36 22, 40 12 Z"
+                    fill="#3875FF" />
+                </svg>
+              </div>
+              <h3 class="package-title">Air Pemadam</h3>
+              <div class="package-price">Rp 25.000</div>
+              <ul class="package-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Bahan bakar pompa air</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Selang &amp; nozzle</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn-select-package">Pilih Paket</button>
+          </div>
+
+          <!-- Card: Napas Sehat -->
+          <div class="package-card theme-leaf" data-package="Napas Sehat" data-amount="50000"
+            data-donations="{{ paket_counts['Napas Sehat'] }}">
+            <div>
+              <div class="package-icon" aria-hidden="true">
+                <img src="{{ url_for('static', filename='paketnapas.png') }}"
+                  data-fallback="{{ url_for('static', filename='paketnapas.jpg') }}" alt="Ikon Napas Sehat"
+                  onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">
+                <svg style="display:none;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="48" r="14" fill="#FBBF24" />
+                  <path d="M40 48 C34 28, 16 24, 10 32 C16 44, 30 50, 40 48 Z" fill="#16A34A" />
+                  <path d="M40 48 C46 26, 64 22, 70 30 C64 44, 50 50, 40 48 Z" fill="#22C55E" />
+                </svg>
+              </div>
+              <h3 class="package-title">Napas Sehat</h3>
+              <div class="package-price">Rp 50.000</div>
+              <ul class="package-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>10 masker N95 untuk warga</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Obat ISPA dasar</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn-select-package">Pilih Paket</button>
+          </div>
+
+          <!-- Card: Paket Relawan -->
+          <div class="package-card theme-orange" data-package="Paket Relawan" data-amount="250000"
+            data-donations="{{ paket_counts['Paket Relawan'] }}">
+            <div>
+              <div class="package-icon" aria-hidden="true">
+                <img src="{{ url_for('static', filename='paketrelawan.png') }}"
+                  data-fallback="{{ url_for('static', filename='paketrelawan.jpg') }}" alt="Ikon Paket Relawan"
+                  onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">
+                <svg style="display:none;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M40 10 C45 20, 52 24, 52 31 C64 28, 66 42, 65 53 C64 67, 53 75, 40 75 C27 75, 16 67, 15 53 C14 41, 19 28, 28 20 C31 23, 35 16, 40 10 Z"
+                    fill="#FF5825" />
+                </svg>
+              </div>
+              <h3 class="package-title">Paket Relawan</h3>
+              <div class="package-price">Rp 250.000</div>
+              <ul class="package-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Perlengkapan 1 relawan</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Logistik makan 1 minggu</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="btn-select-package">Pilih Paket</button>
+          </div>
+        </div>
+
+        <button type="button" id="pkgNextBtn" class="slider-arrow-btn slider-arrow-next"
+          aria-label="Geser paket berikutnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="packages-slider-footer">
+        <div id="packagesDots" class="slider-dots" aria-label="Navigasi halaman paket"></div>
+        <div id="selectedPackageStatus" class="selected-package-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. SECTION LENGKAPI DATA DONASI & DONATUR TERBARU ================= -->
+  <section id="form-donasi" class="donation-checkout-section">
+    <div class="checkout-container">
+      <!-- KOLOM KIRI: LENGKAPI DATA DONASI -->
+      <div class="donation-form-card">
+        <div class="donation-form-header">
+          <h2>Lengkapi Data Donasi</h2>
+          <p>Setiap rupiah sangat berarti untuk memadamkan titik api dan memulihkan hutan.</p>
+        </div>
+
+        <form id="donationForm" novalidate>
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="donationAmount">Pilih nominal cepat</label>
+              <span id="formPackageBadge" class="active-pkg-pill">Paket: Napas Sehat</span>
+            </div>
+
+            <div class="quick-nominal-grid">
+              <button type="button" class="nominal-pill-btn" data-nominal="25000" data-pkg="Air Pemadam">25.000</button>
+              <button type="button" class="nominal-pill-btn active" data-nominal="50000"
+                data-pkg="Napas Sehat">50.000</button>
+              <button type="button" class="nominal-pill-btn" data-nominal="100000"
+                data-pkg="Bibit Pohon">100.000</button>
+              <button type="button" class="nominal-pill-btn" data-nominal="250000"
+                data-pkg="Paket Relawan">250.000</button>
+            </div>
+
+            <input type="text" id="donationAmount" name="amount" inputmode="numeric" class="form-control nominal-input"
+              value="50000" placeholder="Masukkan nominal donasi (Rp)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="donorName">Nama lengkap</label>
+            <input type="text" id="donorName" name="name" class="form-control" placeholder="Nama Anda">
+            <label class="anon-checkbox-row" for="isAnonCheckbox">
+              <input type="checkbox" id="isAnonCheckbox">
+              <span>Donasi sebagai Hamba Allah / anonim</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label payment-label" for="paymentMethod">
+              <span class="payment-label-dot"></span>
+              <span>Metode pembayaran</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="paymentMethod" name="payment_method" class="form-control payment-select">
+                <option value="QRIS (GoPay, OVO, DANA, ShopeePay)">QRIS (GoPay, OVO, DANA, ShopeePay)</option>
+                <option value="BCA Virtual Account">BCA Virtual Account</option>
+                <option value="Mandiri Virtual Account">Mandiri Virtual Account</option>
+                <option value="BRI / BNI Virtual Account">BRI / BNI Virtual Account</option>
+              </select>
+              <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="donorMessage">Dukungan / doa (opsional)</label>
+            <textarea id="donorMessage" name="message" class="form-control"
+              placeholder="Pesan semangat untuk relawan..."></textarea>
+          </div>
+
+          <div class="donation-total-box">
+            <span class="total-label">Total donasi</span>
+            <span id="totalDonationDisplay" class="total-value">Rp 50.000</span>
+          </div>
+
+          <button type="submit" class="btn-submit-donation">Lanjutkan Pembayaran</button>
+          <p id="formErrorMsg" class="form-error-msg">Masukkan nominal donasi minimal Rp 10.000.</p>
+        </form>
+      </div>
+
+      <div class="checkout-divider" aria-hidden="true"></div>
+
+      <!-- KOLOM KANAN: DONATUR TERBARU (LANGSUNG DARI SQLITE) -->
+      <div class="recent-donors-panel">
+        <div class="recent-donors-header">
+          <h2>Donatur <span>terbaru</span></h2>
+          <p>Terima kasih untuk semua yang sudah peduli.</p>
+        </div>
+
+        <div id="donorsFeedList" class="donors-feed-list">
+          {% if donatur %}
+            {% for d in donatur %}
+              {% if d.paket == 'Paket Relawan' %}
+                {% set theme = 'pkg-orange' %}
+                {% set icon_png = 'paketrelawan.png' %}
+                {% set icon_jpg = 'paketrelawan.jpg' %}
+              {% elif d.paket == 'Bibit Pohon' %}
+                {% set theme = 'pkg-tosca' %}
+                {% set icon_png = 'paketpohon.png' %}
+                {% set icon_jpg = 'paketpohon.jpg' %}
+              {% elif d.paket == 'Napas Sehat' %}
+                {% set theme = 'pkg-leaf' %}
+                {% set icon_png = 'paketnapas.png' %}
+                {% set icon_jpg = 'paketnapas.jpg' %}
+              {% else %}
+                {% set theme = 'pkg-blue' %}
+                {% set icon_png = 'paketpemadam.png' %}
+                {% set icon_jpg = 'paketpemadam.jpg' %}
+              {% endif %}
+
+              <div class="donor-feed-item">
+                <div class="donor-item-left">
+                  <div class="donor-pkg-avatar {{ theme }}" title="Paket {{ d.paket }}">
+                    <img src="{{ url_for('static', filename=icon_png) }}"
+                      data-fallback="{{ url_for('static', filename=icon_jpg) }}" alt="{{ d.paket }}"
+                      onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else { this.style.display='none'; }">
+                  </div>
+                  <div class="donor-meta">
+                    <div class="donor-title-line">
+                      {{ d.nama }} <span class="donor-amount {{ theme }}">{{ d.nominal | rupiah }}</span>
+                    </div>
+                    <p class="donor-comment-text">{{ d.pesan }}</p>
+                  </div>
+                </div>
+                <span class="donor-time">{{ d.created_at or 'baru saja' }}</span>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p id="emptyDonorsMsg" style="color: var(--muted); font-size: 0.9rem; padding: 14px 0;">
+              Belum ada donasi masuk. Jadilah donatur pertama hari ini!
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= 6. SECTION MINIGAME INTERAKTIF ================= -->
+  <section id="minigame" class="minigame-section">
+    <div class="minigame-container">
+      <div class="minigame-header">
+        <h2>ASAP <span>Minigame</span></h2>
+        <p id="modeDesc">Ayo ayo ayo! Bergerak untuk Tanah Air!</p>
+      </div>
+
+      <div class="minigame-controls">
+        <button type="button" id="btnGuardian" class="mg-tab-btn active" onclick="selectMinigameMode('guardian')">
+          1. Forest Guardian
+        </button>
+        <button type="button" id="btnReborn" class="mg-tab-btn" onclick="selectMinigameMode('reborn')">
+          2. Reborn The Forest
+        </button>
+<button type="button" id="btnPatrol" class="mg-tab-btn" onclick="selectMinigameMode('patrol')">
+  3. Forest Patrol
+</button>        <button type="button" id="btnResetGame" class="mg-reset-btn" onclick="restartMinigame()">
+          Mulai Ulang
+        </button>
+      </div>
+
+      <div class="minigame-hud">
+        <div class="hud-item">
+          <span class="hud-label">Waktu</span>
+          <strong id="hudTime">60s</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Poin</span>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Taneman Tersisa</span>
+          <strong id="hudHealth">8/8</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Penjaga Air</span>
+          <strong id="hudAnimals">5</strong>
+        </div>
+      </div>
+
+      <div class="canvas-stage-wrapper">
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+        <!-- Overlay Sebelum Game Dimulai -->
+        <div id="gameStartOverlay" class="game-start-overlay" onclick="beginMinigame()">
+          <span id="overlayModeTag" class="overlay-mode-tag">MODE 1 · FOREST GUARDIAN</span>
+          <button type="button" class="btn-start-play">KLIK UNTUK MEMULAI GAME</button>
+          <p id="overlayModeSub">Klik cepat pada Api atau Asep sebelum membakar hutan</p>
+        </div>
+      </div>
+
+      <p class="minigame-hint" id="hintText">
+        Klik cepat pada Api atau Asep sebelum membakar dan menghilangkan Taneman!
+      </p>
+    </div>
+  </section>
+
+<!-- ================= MODAL PEMBAYARAN ================= -->
+  <div id="paymentModalBackdrop" class="payment-modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="paymentModalTitle">
+    <div class="payment-modal-card">
+      <h3 id="paymentModalTitle">Terima kasih, <span id="modalDonorName">Hamba Allah</span></h3>
+      <p class="payment-modal-sub">
+        Donasi sebesar <strong id="modalTotalAmount">Rp 50.000</strong> siap dibayar.
+      </p>
+
+      <div id="modalVaSection">
+        <p id="modalVaLabel" class="va-method-label">Nomor BCA Virtual Account</p>
+        <div id="modalVaNumber" class="va-number-box">3960642354197</div>
+      </div>
+
+      <div id="modalQrisSection" hidden>
+        <div id="modalQrContainer" class="qris-qr-wrapper" aria-hidden="true"></div>
+        <p class="qris-scan-hint">Scan QR dengan aplikasi e-wallet Anda.</p>
+      </div>
+
+      <p class="payment-sim-note">Ini hanya simulasi, tidak ada pembayaran asli.</p>
+
+      <button type="button" id="confirmPaymentBtn" class="btn-confirm-blue">Selesai</button>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY ANIMASI PASCA-PEMBAYARAN ================= -->
+  <div id="animasi" class="overlay" hidden>
+    <div class="overlay-box">
+      <h3 id="judul-animasi"></h3>
+      <p id="sapaan" class="muted"></p>
+      <div id="panggung" class="panggung"></div>
+      <p id="pesan-animasi" class="pesan"></p>
+      <button id="tombol-tutup" class="btn-confirm-blue" type="button">Lewati</button>
+    </div>
+  </div>
+
+  <!-- Template URL Paket untuk Avatar Donatur Baru -->
+  <div id="packageAssetsStore" hidden data-img-pemadam-png="{{ url_for('static', filename='paketpemadam.png') }}"
+    data-img-pemadam-jpg="{{ url_for('static', filename='paketpemadam.jpg') }}"
+    data-img-napas-png="{{ url_for('static', filename='paketnapas.png') }}"
+    data-img-napas-jpg="{{ url_for('static', filename='paketnapas.jpg') }}"
+    data-img-pohon-png="{{ url_for('static', filename='paketpohon.png') }}"
+    data-img-pohon-jpg="{{ url_for('static', filename='paketpohon.jpg') }}"
+    data-img-relawan-png="{{ url_for('static', filename='paketrelawan.png') }}"
+    data-img-relawan-jpg="{{ url_for('static', filename='paketrelawan.jpg') }}">
+  </div>
+
+  <!-- ================= FLOATING CHATBOT WIDGET (STREAK) ================= -->
+  <div id="apisiChatWidget" class="apisi-chat-widget">
+    <div id="apisiChatBox" class="apisi-chat-box" aria-hidden="true">
+      <div class="apisi-chat-header">
+        <div class="apisi-char-info">
+          <div class="apisi-char-avatar">
+            <img src="{{ url_for('static', filename='apisiai.png') }}" alt="Streak"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="apisi-char-name">Streak</div>
+            <div class="apisi-char-sub">Tanya seputar Karhutla &amp; Donasi</div>
+          </div>
+        </div>
+        <button type="button" id="apisiCloseBtn" class="apisi-close-btn" aria-label="Tutup chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="apisiMessages" class="apisi-chat-messages">
+        <div class="apisi-msg bot">
+          Halo! Aku <strong>Streak</strong>. Ada yang ingin kamu tanyakan soal karhutla Kalimantan atau paket bantuan di sini?
+        </div>
+      </div>
+
+      <div class="apisi-quick-prompts">
+        <button type="button" class="apisi-chip-btn" data-prompt="Kenapa lahan gambut Kalimantan mudah terbakar?">Lahan gambut?</button>
+        <button type="button" class="apisi-chip-btn" data-prompt="Jelaskan pilihan paket donasi yang ada">Paket donasi?</button>
+        <button type="button" class="apisi-chip-btn" data-prompt="Apa dampak kabut asap bagi warga?">Dampak asap?</button>
+      </div>
+
+      <form id="apisiChatForm" class="apisi-chat-input-row">
+        <input type="text" id="apisiChatInput" placeholder="Tanya Streak..." autocomplete="off" required>
+        <button type="submit" id="apisiSendBtn" aria-label="Kirim pesan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="apisiToggleBtn" class="apisi-chat-launcher" aria-label="Buka chat Streak">
+      <img src="{{ url_for('static', filename='apisiai.png') }}" alt="Streak"
+        onerror="this.style.display='none';">
+      <span>Tanya Streak</span>
+    </button>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+
+<footer class="asap-footer">
+  <div class="asap-footer-inner">
+    <p class="asap-footer-title">ASAP by Kelompok 2 - Python 1</p>
+    <p class="asap-footer-sub">Kampanye Peduli &amp; Mitigasi Karhutla Kalimantan &copy; 2026</p>
+  </div>
+</footer>
+
+</html>
